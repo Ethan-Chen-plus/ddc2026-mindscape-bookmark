@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f3ecdc">
 <title>心境书签 · DDC 2026 Embodied+</title>
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -67,8 +67,23 @@
       <img class="bm-layer" data-cat="plant" alt="">
       <img class="bm-layer" data-cat="creature" alt="">
       <img class="bm-layer" data-cat="ground" alt="">
+      <canvas class="bm-canvas" id="bm-quiz-canvas" aria-hidden="true"></canvas>
     </div>
     <div class="robot-line" id="robot-quiz"><span class="dot"></span>正在润笔，等你的答案</div>
+    <div class="sim-card is-compact" id="sim-quiz-card" aria-label="Isaac Sim 机械臂实景运笔窗">
+      <div class="sim-head">
+        <span class="sim-title"><i>●</i>机械臂实景运笔</span>
+        <div class="sim-speeds" role="group" aria-label="运笔倍速">
+          <button type="button" class="spd-btn active" data-speed="1">1×</button>
+          <button type="button" class="spd-btn" data-speed="1.5">1.5×</button>
+          <button type="button" class="spd-btn" data-speed="2">2×</button>
+        </div>
+      </div>
+      <div class="sim-stage" id="sim-quiz-stage">
+        <video id="sim-quiz-video" class="sim-video" muted playsinline preload="metadata"></video>
+        <div class="sim-badge" id="sim-quiz-badge">等待落墨…</div>
+      </div>
+    </div>
   </aside>
 </section>
 
@@ -81,13 +96,29 @@
       <img class="bm-layer" data-cat="plant" alt="">
       <img class="bm-layer" data-cat="creature" alt="">
       <img class="bm-layer" data-cat="ground" alt="">
+      <canvas class="bm-canvas" id="bm-finish-canvas" aria-hidden="true"></canvas>
       <img class="bm-seal-stamp" id="bm-seal-stamp" alt="">
     </div>
     <div class="finish-actions">
       <button id="btn-save" class="btn primary small">保存专属书签</button>
+      <button id="btn-replay-arm" class="btn small">回放机械臂完整作画</button>
       <button id="btn-replay" class="btn small">再画一张</button>
     </div>
     <div class="robot-line" id="robot-finish">水墨已干 · 可在右侧换盖 12 枚实刻印章</div>
+    <div class="sim-card is-compact hidden" id="sim-finish-card" aria-label="Isaac Sim 机械臂完整作画回放窗">
+      <div class="sim-head">
+        <span class="sim-title"><i>●</i>机械臂完整作画回放</span>
+        <div class="sim-speeds" role="group" aria-label="回放倍速">
+          <button type="button" class="spd-btn active" data-speed="1">1×</button>
+          <button type="button" class="spd-btn" data-speed="1.5">1.5×</button>
+          <button type="button" class="spd-btn" data-speed="2">2×</button>
+        </div>
+      </div>
+      <div class="sim-stage" id="sim-finish-stage">
+        <video id="sim-finish-video" class="sim-video" muted playsinline preload="metadata"></video>
+        <div class="sim-badge" id="sim-finish-badge">准备回放…</div>
+      </div>
+    </div>
   </div>
 
   <div class="finish-right">
@@ -126,6 +157,6 @@
 <script src="audio_map.js?v=1"></script>
 <script src="music.js?v=1"></script>
 <script src="quiz_static.js?v=1"></script>
-<script src="static_app.js?v=1"></script>
+<script src="static_app.js?v=2"></script>
 </body>
 </html>

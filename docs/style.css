@@ -373,16 +373,16 @@ button { font-family: inherit; color: inherit; }
 /* ---------- 书签预览（实时叠层水墨显影） ---------- */
 .bookmark-panel {
   flex: none;
-  width: 260px;
+  width: 284px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 10px;
 }
-.panel-label { font-size: 18px; letter-spacing: 0.45em; color: var(--ink-2); }
+.panel-label { font-size: 17px; letter-spacing: 0.45em; color: var(--ink-2); }
 .bookmark {
-  width: 148px;
+  width: 136px;
   aspect-ratio: 54.5 / 173;
   background: #f4ecda;
   border: 6px solid #faf5ea;
@@ -392,7 +392,8 @@ button { font-family: inherit; color: inherit; }
   position: relative;
 }
 .bookmark .bm-paper,
-.bookmark .bm-layer {
+.bookmark .bm-layer,
+.bookmark .bm-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -400,17 +401,27 @@ button { font-family: inherit; color: inherit; }
   object-fit: cover;
   display: block;
 }
+.bookmark .bm-canvas {
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 1;
+  transition: opacity 0.45s ease;
+  z-index: 3;
+}
+.bookmark .bm-canvas.fading {
+  opacity: 0;
+}
 .bookmark .bm-layer {
   opacity: 0;
-  filter: blur(3px);
-  transform: scale(1.015);
-  transition: opacity 1.15s ease, filter 1.15s ease, transform 1.15s ease;
+  transition: opacity 0.52s ease;
   pointer-events: none;
+  z-index: 2;
 }
 .bookmark .bm-layer.revealed {
   opacity: 1;
-  filter: none;
-  transform: none;
+}
+.bookmark .bm-layer.instant {
+  transition: none !important;
 }
 .bookmark .bm-seal-stamp {
   position: absolute;
@@ -424,6 +435,7 @@ button { font-family: inherit; color: inherit; }
   transform: scale(1.18);
   transition: opacity 0.45s ease, transform 0.45s ease;
   pointer-events: none;
+  z-index: 4;
 }
 .bookmark .bm-seal-stamp.stamped {
   opacity: 0.92;
@@ -450,6 +462,118 @@ button { font-family: inherit; color: inherit; }
   animation: pulse 1.4s ease-in-out infinite;
 }
 @keyframes pulse { 50% { opacity: 0.25; } }
+
+/* ---------- Isaac Sim 机械臂实景运笔窗 ---------- */
+.sim-card {
+  width: 264px;
+  background: rgba(250, 245, 234, 0.88);
+  border: 1px solid rgba(203, 184, 148, 0.9);
+  border-radius: 4px;
+  box-shadow: 0 8px 20px rgba(70, 50, 30, 0.12);
+  overflow: hidden;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.sim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-bottom: 1px solid rgba(203, 184, 148, 0.5);
+  background: rgba(243, 236, 220, 0.72);
+}
+.sim-title {
+  font-size: 12px;
+  color: var(--ink-2);
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.sim-title i {
+  font-style: normal;
+  font-size: 9px;
+  color: var(--seal);
+  opacity: 0.7;
+}
+.sim-card.is-playing .sim-title i {
+  opacity: 1;
+  animation: pulse 1.1s ease-in-out infinite;
+}
+.sim-speeds {
+  display: inline-flex;
+  gap: 3px;
+}
+.spd-btn {
+  border: 1px solid rgba(203, 184, 148, 0.8);
+  background: rgba(255, 252, 245, 0.7);
+  color: var(--ink-2);
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 2px;
+  cursor: pointer;
+  line-height: 1.45;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.spd-btn:hover { border-color: var(--seal); color: var(--seal); }
+.spd-btn.active {
+  background: var(--seal);
+  border-color: var(--seal-2);
+  color: #fbf3e6;
+}
+.sim-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #231e1a;
+  overflow: hidden;
+}
+.sim-card.is-compact .sim-stage {
+  aspect-ratio: auto;
+  min-height: 30px;
+  background: rgba(246, 240, 226, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+}
+.sim-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.sim-card.is-compact .sim-video {
+  display: none;
+}
+.sim-badge {
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  bottom: 7px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: rgba(32, 25, 20, 0.72);
+  color: #f8f1e4;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+  text-align: center;
+  backdrop-filter: blur(3px);
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sim-card.is-compact .sim-badge {
+  position: static;
+  background: transparent;
+  color: var(--ink-2);
+  padding: 0;
+  backdrop-filter: none;
+  font-size: 12px;
+}
 
 /* ---------- 成画 / 诗笺 / 落印 ---------- */
 #finish {
@@ -679,13 +803,17 @@ button { font-family: inherit; color: inherit; }
   .bookmark-panel {
     width: 100%;
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 16px;
+    align-items: center;
+    gap: 10px 14px;
     padding: 4px 0;
   }
   .bookmark-panel .bookmark { width: 72px; border-width: 4px; }
   .panel-label { writing-mode: vertical-rl; font-size: 14px; letter-spacing: 0.3em; }
-  .robot-line { font-size: 13px; max-width: 150px; text-align: left; }
+  .robot-line { font-size: 13px; max-width: 165px; text-align: left; }
+  .sim-card { width: min(100%, 280px); }
+  .sim-stage { aspect-ratio: 16 / 9; }
   .quiz-head { margin-bottom: 10px; }
   .theme-tag { font-size: 16px; letter-spacing: 0.2em; }
   .dots { gap: 8px; }
