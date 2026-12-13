@@ -87,6 +87,35 @@ flowchart LR
 | **高保真物理数字孪生** | MuJoCo 500 Hz + Isaac Sim 5.1 RTX（原厂 `AirBot_P7_URDF_V5`，757,565 三角面） | FK 对齐误差 **`< 0.54 mm`**；10-DOF 柔性毛笔 18,950 子步 **`air_ink_events = 0`**；112×112 浅水波最大波幅 `2.77 mm`；海绵最大压痕 `3.10 mm` |
 | **AIRBOT P7 + G2P 真机作画** | 3 点羽化斜面标定（纵向斜率 `-0.08487`，横向补偿 `-0.024`）+ `F=20.0` 握笔 + `Z=-10.00 mm` 触底洗笔 | 零碰撞报警；完成真机书签 **B1《新月·兰·萤火·茶具》（69 笔、5 色）** 完稿与 **B2《虹·荷·游鱼·小桥》（84 笔、5 色）** 多色实画；沉淀 7 段 4K 实拍素材（62.33 GB，93 分钟） |
 | **Metis 量子顺笔优化** | 961-bit QUBO + 14-bit Ising 自适应量化 | 《明月·兰·蝴蝶·茶具》（961 bit）笔间无效空移 **`-61.2%`**（`1800.4 → 698.8 mm`，省时 `31.5 s`）；《夕阳·竹·燕子·小舟》（676 bit）空移 **`-57.1%`**（`2066.9 → 886.4 mm`，省时 `33.7 s`） |
+| **三层 Force-VLA 书签闭环** | 3 点力控 Z 标定 + 14-D `pi05_force_v1` + 500 Hz 混合 Z 导纳 | 未知桌面偏移 `(+4.0, -3.0, +2.2) mm` 下 **`7/7` 阶段全通过**（`over_press = 0`、`col = 0`，红日 `100.0%`、墨竹 `97.2%`） |
+| **路线 A 大幅《深山藏古寺》** | Layer-2 `pi05_force_v1` 视觉蘸墨 + Layer-3a 5 点力标定 + Layer-3b 500 Hz 导纳 | 未知垫高 `+2.4 mm` + 倾斜 `(+0.008, -0.006)` + `±0.45 mm` 翘曲画板上完成 `300×225 mm` **`7,417` 笔**（`over_press = 0`、`air_ink = 0`、`max Fz = 0.985 N`、`PSNR = 20.75 dB`） |
+
+---
+
+## 四（续）、最新全面开源：$\pi_{0.5}$ 策略权重（Datawhale Hugging Face）、三层 Force-VLA 与路线 A 大幅演示
+
+为方便合作团队与社区完整复现，项目现已将 **全部微调后的 $\pi_{0.5}$ 模型权重（视觉版 + 力控版）、配套推理与力控源码、以及最新明亮日光版 Isaac Sim 5.1 RTX 演示视频** 全局开源：
+
+- **🤗 Datawhale Hugging Face 权重与 1080p 演示视频库**：<https://huggingface.co/Datawhale/mindscape-bookmark-force-vla>
+  - **`pi05_ab_v2_full/`**：7-DoF 双目纯 RGB $\pi_{0.5}$ 策略权重（Step `008000`，`8.8 GB`，对应四技能书签闭环）
+  - **`pi05_force_v1/`**：14-D 力觉感知 $\pi_{0.5}$ 策略权重（Step `004000`，`8.8 GB`，输入 `[j1..j7, fx..tz, contact_flag]` + 双 RGB，输出 `[q_target(7), fz_target(1)]`）
+- **配套源码与评测脚本**：完整收录在本仓库 [`vla_force/`](vla_force/README.md) 目录（含 `pi05_policy_server.py`、`pi05_force_policy_server.py`、`z_plane_calibration.py`、`painting_vla_force_env.py`、`run_chained_force_vla_rollout.py` 与 `run_route_a_shenshan_force_vla.py`）。
+
+<p align="center">
+  <img src="assets/route_a_shenshan_quad_64spp.jpg" width="49%" alt="路线 A 明亮日光版 Isaac Sim 5.1 RTX 四机位《深山藏古寺》" />
+  <img src="assets/route_a_shenshan_hud_final.jpg" width="49%" alt="路线 A 实时力控遥测 HUD（Fz_meas vs Fz_target & 500Hz Z-Admittance）" />
+</p>
+<p align="center">
+  <img src="assets/force_vla_bookmark_hud_final.jpg" width="76%" alt="三层串联 Force-VLA 书签 7/7 阶段全通实时力控 HUD" />
+</p>
+
+### 最新高清演示视频（Hugging Face / GitHub Release `v2.0-force-vla` 直链）
+- **路线 A《深山藏古寺》实时力控 HUD 慢速版（`49 s`，明亮日光书房，`1920×1080`）**：[Hugging Face 在线/下载](https://huggingface.co/Datawhale/mindscape-bookmark-force-vla/resolve/main/videos/isaac_route_a_shenshan_telemetry_showcase_slow_49s.mp4) · [GitHub Release 镜像](https://github.com/Ethan-Chen-plus/ddc2026-mindscape-bookmark/releases/tag/v2.0-force-vla)
+- **路线 A《深山藏古寺》四机位书房慢速版（`49 s`，明亮日光，`1920×1080`）**：[Hugging Face 在线/下载](https://huggingface.co/Datawhale/mindscape-bookmark-force-vla/resolve/main/videos/isaac_route_a_shenshan_quad_4cam_slow_49s.mp4)
+- **路线 A《深山藏古寺》主视角书房慢速版（`49 s`，`1280×720`）**：[Hugging Face 在线/下载](https://huggingface.co/Datawhale/mindscape-bookmark-force-vla/resolve/main/videos/isaac_route_a_shenshan_main_slow_49s.mp4)
+- **三层串联 Force-VLA 书签 `7/7` 全通实时力控 HUD（`1920×1080`）**：[Hugging Face 在线/下载](https://huggingface.co/Datawhale/mindscape-bookmark-force-vla/resolve/main/videos/isaac_force_vla_telemetry_showcase.mp4)
+- **三层串联 Force-VLA 书签四机位书房（`1920×1080`）**：[Hugging Face 在线/下载](https://huggingface.co/Datawhale/mindscape-bookmark-force-vla/resolve/main/videos/isaac_force_vla_quad_4cam.mp4)
+- **500 Hz 大幅《深山藏古寺》四机位慢速版（`48 s`，`1920×1080`）**：[Hugging Face 在线/下载](https://huggingface.co/Datawhale/mindscape-bookmark-force-vla/resolve/main/videos/isaac_study_shenshan_quad_4cam_slow_48s.mp4)
 
 ---
 
@@ -113,6 +142,14 @@ flowchart LR
 - **端侧视觉算力**：地瓜 **RDK S600-32G**（千兆以太网接入局域网），USB 3.0 连接顶部 **Orbbec Gemini 336L** 深度相机与腕部 3D 相机；
 - **执行机械臂**：**AIRBOT P7** 七轴机械臂（内置 **RDK X5** 控制板，底座逆时针 90° 安装使 `J1=0°` 正对画板）+ **AIRBOT G2P** 平行夹爪（夹持 Da Vinci #4 4 号圆头水彩笔，锁定握持力 `F=20.0`）；
 - **画材与交互外设**：宣纸书签夹板（$54.5 \times 173\text{ mm}$）、6 色透明水彩调色盘（柠檬黄→猩红→天蓝青→紫群青→青铜绿→深乌贼墨）、涡旋洗笔水盆、双层吸水海绵、全屏平板 Kiosk、小米口袋相片打印机与 12 枚实体篆刻印章。
+
+### 1.1 双相机选型与 RealSense D435i 替代复现参考
+- **策略是否使用深度数据**：**不使用。** `pi05_ab_v2_full` 与 `pi05_force_v1` 均只接收顶部/全局与腕部两路 **纯 RGB（`3×224×224`）**，纸面高度与倾角补偿由 3 点/5 点触碰标定及力控导纳完成，因此**可直接用两台 RealSense D435i 替代复现**。
+- **选用 Gemini 336L 的考量**：彩色视场角宽（`94° H × 68° V`），在 `~48–50 cm` 低架设高度即可框全整个桌面，且室内近距离稳定、与展台 RDK S600 生态即插即用。
+- **D435i 视角与高度换算**（D435i RGB FOV 为 `69.4° H × 42.5° V`）：
+  - **策略第三人称视角 `observation.images.top`**：训练机位 `venue_overview` 垂直视场角 `fovy ≈ 44°–46°`、高度 `46–48 cm`，与 D435i 的 `42.5° V` 接近；将 D435i 架在距画板 **`48–55 cm`** 处斜俯视（框全书签 + 12 格调色盘 + 洗笔盆 + 机械臂）即可高度还原。
+  - **纯正顶俯拍**：因 D435i 视场角较窄，垂直向下架设时建议将高度抬至 **`60–75 cm`**（对比 Gemini 336L 的 `48–55 cm`）。
+  - **腕部 D435i**：装在 G2P 法兰上方约 `5–6 cm`、向下偏前倾约 `20°` 对准笔尖接触区，取 `16:9` 原生 RGB（如 `640×360` / `1280×720`）由推理服务缩放至 `224×224`。详参 [`vla_force/README.md`](vla_force/README.md)。
 
 ### 2. 软件依赖安装
 ```bash
@@ -173,7 +210,14 @@ python catalog.py export                    # 导出全部 33 类元素机器轨
 │   ├── app/                    # 展台零依赖 HTTP 服务、静态前端与语音生成脚本
 │   ├── mi_printer/             # 小米口袋相片打印机诗笺排版渲染器与 12 枚印章
 │   └── poster/                 # 80×200 cm 易拉宝与 A5 12 枚印章图鉴生成脚本
-├── assets/                     # 展台视觉预览图与真机设备图
+├── vla_force/                  # 开源 π0.5 视觉/力控推理服务、三层 Force-VLA 与路线 A 大幅水墨源码
+│   ├── README.md               # 权重下载、HTTP 推理启动与 D435i 双相机复现指南
+│   ├── pi05_visual/            # 7-DoF 双目纯 RGB π0.5 推理服务、数据采集与闭环评测
+│   ├── force_vla/              # 14-D Force-VLA 推理服务、3 点力控 Z 标定与 500 Hz 导纳闭环
+│   ├── isaac_force_vla/        # 三层串联 Force-VLA 书签 7/7 全通 Isaac Sim 5.1 RTX 渲染
+│   ├── route_a_large_landscape/# 路线 A 大幅《深山藏古寺》(7,417 笔) 混合 Force-VLA 与明亮书房渲染
+│   └── sim_venue/              # AIRBOT P7 + G2P 1:1 真机对齐仿真控制器与展台布局配置
+├── assets/                     # 展台视觉预览图、真机设备图与最新 Isaac Sim Force-VLA 预览图
 ├── .env.example                # 环境变量模板（不含任何真实密钥）
 ├── .gitignore
 ├── requirements.txt
